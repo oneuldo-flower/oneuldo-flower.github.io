@@ -42,7 +42,7 @@ section{padding:clamp(72px,10vw,136px) var(--pad);position:relative}
 .bar.on .lang select{background-color:var(--mint)}
 
 /* 첫 화면: 하늘 한가운데 제목, 아래엔 살아 있는 가게 */
-.hero{height:100vh;height:100svh;min-height:560px;padding:0;overflow:hidden;background:#a9b3da url(media/hero.webp) center bottom/cover}
+.hero{height:100vh;height:100svh;min-height:560px;padding:0;overflow:hidden;background:#a9b3da url(hero.webp) center bottom/cover}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .herobox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;pointer-events:none}.herobox>*{pointer-events:auto}
 .hero h1{margin-top:auto;font-size:clamp(66px,12.4vw,196px);line-height:1;color:var(--deep);letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,255,255,.35)}

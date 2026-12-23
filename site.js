@@ -26,12 +26,12 @@
   const bar = $('#bar'), hero = $('.hero');
   const onbar = () => bar.classList.toggle('on', scrollY > 40); addEventListener('scroll', onbar, { passive: true });
   // 컴퓨터에서 이 파일을 그냥 열어 봤을 때는, 혼자서도 열리는 파일로 시작해요
-  if (location.protocol === 'file:') $$('[data-play]').forEach(a => a.href = 'download/oneuldo-flower-shop.html');
+  if (location.protocol === 'file:') $$('[data-play]').forEach(a => a.href = 'oneuldo-flower-shop.html');
   if (BUILD.mb) $('#dlsize').textContent = BUILD.mb + 'MB';
 
   /* ---- 배경 영상 ---- */
   const v = $('#film'), pb = $('#pause'); let stopped = calm.matches || !!navigator.connection?.saveData;
-  const tall = matchMedia('(max-aspect-ratio:4/5)'), pickFilm = () => { const n = tall.matches ? 'media/hero-tall' : 'media/hero'; if (v.dataset.n === n) return; v.dataset.n = n; v.poster = n + '.webp'; hero.style.backgroundImage = `url(${n}.webp)`; if (stopped) { v.preload = 'none'; } setFilm(n + '.mp4'); };
+  const tall = matchMedia('(max-aspect-ratio:4/5)'), pickFilm = () => { const n = tall.matches ? 'hero-tall' : 'hero'; if (v.dataset.n === n) return; v.dataset.n = n; v.poster = n + '.webp'; hero.style.backgroundImage = `url(${n}.webp)`; if (stopped) { v.preload = 'none'; } setFilm(n + '.mp4'); };
   // 아이폰(사파리)은 영상을 나눠 보내 주지 않는 곳에서는 틀지 못해요. 그럴 때는 통째로 받은 다음에 틀어요
   const apple = /Apple/.test(navigator.vendor), go = () => { if (!stopped) v.play().catch(() => { }); }; let whole = '';
   const takeWhole = u => { if (whole === u || location.protocol === 'file:') return; whole = u; fetch(u).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { if (whole !== u) return; v.src = URL.createObjectURL(b.type.startsWith('video/') ? b : new Blob([b], { type: 'video/mp4' })); go(); }).catch(() => { }); };
